@@ -5,7 +5,7 @@
 
 Auto-follow another TeamSpeak 3 client into channels.
 
-A polling worker thread checks the target's current channel every 1 second and moves you to match. The plugin NEVER auto-stops on errors -- only manual STOP or target unreachable for 10 seconds ends the follow. Robust against missed events and 'User is already in this channel' server responses.
+A polling worker checks the target's current channel every 1 second and moves you to match. The plugin NEVER auto-stops on errors -- only manual STOP or target unreachable for 10 seconds ends the follow.
 
 Part of the [**ZeddiHub TeamSpeak Addons**](https://github.com/ZeddiS/zeddihub-teamspeak-addons) collection.
 
@@ -15,34 +15,41 @@ Part of the [**ZeddiHub TeamSpeak Addons**](https://github.com/ZeddiS/zeddihub-t
 
 All download files are in **[Releases](https://github.com/ZeddiS/zeddihub-teamspeak-follow/releases/latest)**.
 
-### Option A: Installer (.exe) -- recommended
+### Option A: TS3 native install (.ts3_plugin) -- recommended
 
-Download and run **`Follow-Setup-v1.2.1.exe`**
+1. Download the .ts3_plugin file matching your TeamSpeak 3 version:
 
-The wizard:
-1. Detects your TeamSpeak 3 version and selects the correct API DLL (23 / 24 / 25 / 26)
-2. Detects running TS3 and offers to close it (DLL would otherwise be locked)
-3. Installs the DLL to `%APPDATA%\TS3Client\plugins\` (per-user, no admin needed)
-4. Registers an uninstaller in Add/Remove Programs
+| TS3 client | API | File |
+|---|---|---|
+| 3.5.0 | 23 | `Follow-v1.3.0-TS3-3.5.0-api23.ts3_plugin` |
+| 3.5.1 - 3.5.5 | 24 | `Follow-v1.3.0-TS3-3.5.1-3.5.5-api24.ts3_plugin` |
+| **3.5.6** | **25** | **`Follow-v1.3.0-TS3-3.5.6-api25.ts3_plugin`** |
+| 3.6.x and newer | 26 | `Follow-v1.3.0-TS3-3.6+-api26.ts3_plugin` |
+
+2. Double-click the downloaded file. TS3 client opens an install dialog.
+3. Click **Yes** to install. TS3 copies the DLL into the plugins folder.
+4. Restart TS3 if requested. Enable the plugin in **Settings -> Plugins**.
 
 ### Option B: Manual (.dll)
 
 Download the raw DLL matching your TS3 client version:
 
-| TS3 client | Plugin API | File |
-|---|---|---|
-| 3.5.0 | 23 | `follow_api23_win64.dll` |
-| 3.5.1 - 3.5.5 | 24 | `follow_api24_win64.dll` |
-| **3.5.6** | **25** | **`follow_api25_win64.dll`** |
-| 3.6.x and newer | 26 | `follow_api26_win64.dll` |
+- `follow_api23_win64.dll` -- TS3 3.5.0
+- `follow_api24_win64.dll` -- TS3 3.5.1 - 3.5.5
+- `follow_api25_win64.dll` -- TS3 3.5.6
+- `follow_api26_win64.dll` -- TS3 3.6.x and newer
 
 Copy the DLL to `%APPDATA%\TS3Client\plugins\`, then in TS3 go to **Settings -> Plugins -> Reload All -> tick Enabled**.
 
 If TS3 reports 'API version not compatible', you have the wrong file -- try a different API number.
 
+## Theme
+
+Plugin dialogs use **TS3 client's native theme**. They look exactly like the rest of the TS3 UI -- no custom Discord-like dark theme. Whatever skin/theme you have set in TS3 will be applied.
+
 ## Source code
 
-Source code lives in the [**collection repo**](https://github.com/ZeddiS/zeddihub-teamspeak-addons), folder `Follow/`. Build instructions and CMake configuration are there.
+Source code lives in the [collection repo](https://github.com/ZeddiS/zeddihub-teamspeak-addons), folder `Follow/`. CMake build instructions are there.
 
 ## Changelog
 
@@ -56,12 +63,12 @@ MIT -- see [LICENSE](LICENSE).
 
 ## Links
 
-- :house: **ZeddiHub web**: https://zeddihub.eu
-- :wrench: **ZeddiHub Tools**: https://zeddihub.eu/tools/
-- :busts_in_silhouette: **Author**: https://zeddis.xyz
-- :file_folder: **Collection**: [zeddihub-teamspeak-addons](https://github.com/ZeddiS/zeddihub-teamspeak-addons)
+- **ZeddiHub web**: https://zeddihub.eu
+- **ZeddiHub Tools**: https://zeddihub.eu/tools/
+- **Author**: https://zeddis.xyz
+- **Collection**: [zeddihub-teamspeak-addons](https://github.com/ZeddiS/zeddihub-teamspeak-addons)
 
-**Sister plugins:** [Poke Bot](https://github.com/ZeddiS/zeddihub-teamspeak-pokebot) | [Follow](https://github.com/ZeddiS/zeddihub-teamspeak-follow) | [MoveSpam](https://github.com/ZeddiS/zeddihub-teamspeak-movespam) | [Voice Changer](https://github.com/ZeddiS/zeddihub-teamspeak-voicechanger) | [AutoReconnect](https://github.com/ZeddiS/zeddihub-teamspeak-autoreconnect) | [Greeting Bot](https://github.com/ZeddiS/zeddihub-teamspeak-greetingbot)
+**Sister plugins:** [Poke Bot](https://github.com/ZeddiS/zeddihub-teamspeak-pokebot) | [Follow](https://github.com/ZeddiS/zeddihub-teamspeak-follow) | [MoveSpam](https://github.com/ZeddiS/zeddihub-teamspeak-movespam) | [Soundboard](https://github.com/ZeddiS/zeddihub-teamspeak-soundboard)
 
 ---
 
